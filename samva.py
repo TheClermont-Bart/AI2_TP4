@@ -17,11 +17,7 @@ def load_data(dataset_path: Path) -> tuple[list[np.ndarray], list[int]]:
             img = cv2.imread(img_path, 1)
             if img is None:
                 continue
-            img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
-            img = cv2.resize(img, (IMG_HEIGHT, IMG_WIDTH))
-            destination = np.empty(img.shape, dtype=np.float32)
-            img = cv2.normalize(img, destination, 0.0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
-            images.append(img)
+            images.append(normaliser_image(img))
             labels.append(label)
 
     return images,labels
@@ -48,3 +44,9 @@ def get_model() -> tf.keras.Model:
         metrics=["accuracy"],
     )
     return model
+
+def normaliser_image(img: np.ndarray) -> np.ndarray:
+    img = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    img = cv2.resize(img, (IMG_WIDTH, IMG_HEIGHT))
+    destination = np.empty(img.shape, dtype=np.float32)
+    return cv2.normalize(img, destination, 0.0, 1.0, cv2.NORM_MINMAX, dtype=cv2.CV_32F)
