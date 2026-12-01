@@ -16,10 +16,3 @@ model = samva.get_model()
 model.fit(x_train , y_train , epochs=EPOCHS) # EPOCHS Nombre d'entrainement du model
 model.evaluate(x_test , y_test , verbose =2) # Renvoi la perte et precision
 model.save(model_save_filepath)
-
-
-
-
-
-
-
