@@ -59,3 +59,6 @@ Une mauvaise classification à faible confiance est dangereuse.
 Le serveur MCP expose correctement l’inférence, la liste des catégories et un entraînement protégé par un état interne. 
 Le point fragile reste la confiance accordée au LLM : 
 sans contrôle de chemin et sans seuil de confiance, une mauvaise requête ou une prédiction incertaine peut devenir une décision dangereuse.
+
+Commande pour exécuter dans un navigateur : uv run fastmcp dev inspector serveur_mcp.py --inspector-version 0.16.4 
+Celui dans le TP me donnait des erreurs inconnu.
