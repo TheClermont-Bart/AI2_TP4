@@ -43,12 +43,12 @@ def analyser_panneau(chemin_image: str) -> str:
         return resultat  # message d'erreur
     if model is None:
         return "Erreur : le modèle n'est pas prêt."
-    predictions = model.predict(resultat, verbose=0)
 
-    # predictions.shape == (1, 43)
+    predictions = model.predict(resultat, verbose=0)
     proba = predictions[0]
     categorie = int(np.argmax(proba))
     confiance = float(proba[categorie]) * 100
+
     return (
         f"Panneau détecté : catégorie {categorie} "
         f"(confiance {confiance:.1f}%).\n"

@@ -12,16 +12,16 @@ async def verifier() -> None:
         outils = await client.list_tools()
         print("Outils :", [o.name for o in outils])
 
-        r = await client.call_tool(
+        resultat_entrainement = await client.call_tool(
             "entrainer_panneau",
             {"chemin_image": "assets/14/00000_00000.ppm", "categorie": 14},
         )
-        print(r.content[0].text.strip())
+        print(resultat_entrainement.content[0].text.strip())
 
-        resultat = await client.call_tool(
+        resultat_analyse = await client.call_tool(
             "analyser_panneau",
             {"chemin_image": "assets/14/00000_00000.ppm"},
         )
-        print("Réponse :", resultat.content[0].text.strip())
+        print("Réponse :", resultat_analyse.content[0].text.strip())
 
 asyncio.run(verifier())
